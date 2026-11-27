@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faith, Reason, and the Public Square — By Dheeraj</title>
+  <meta
+    name="description"
+    content="How Organized Religion Reshaped Modern India—and How We Can Reclaim Our Future. Written by Dheeraj. A 14-chapter civic essay on scientific temper, critical thinking, and constitutional humanism."
+  />
+  <meta name="author" content="Dheeraj" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Native ESM Import Map for React 18, Framer Motion, htm & Lucide Icons -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "react-dom": "https://esm.sh/react-dom@18.3.1?external=react",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+        "framer-motion": "https://esm.sh/framer-motion@11.15.0?external=react,react-dom",
+        "htm": "https://esm.sh/htm@3.1.1",
+        "lucide-react": "https://esm.sh/lucide-react@0.460.0?external=react"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-elevated: #ffffff;
+      --surface: #f2ece1;
+      --surface-hover: #eae1d2;
+      --ink: #1c1917;
+      --ink-soft: #44403c;
+      --muted: #78716c;
+      --border: rgba(28, 25, 23, 0.11);
+      --border-strong: rgba(28, 25, 23, 0.22);
+      --accent: #b45309;
+      --accent-strong: #9a3412;
+      --accent-soft: rgba(180, 83, 9, 0.09);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.09);
+      --rose: #9f1239;
+      --rose-soft: rgba(159, 18, 57, 0.08);
+      --header-glass: rgba(250, 247, 242, 0.86);
+      --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 12px 32px rgba(28, 25, 23, 0.07);
+      --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-body: "Source Serif 4", "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --prose-size: 1.175rem;
+    }
+
+    html[data-theme="ink"] {
+      --bg: #131210;
+      --bg-elevated: #26221d;
+      --surface: #1b1815;
+      --surface-hover: #2f2a24;
+      --ink: #f3ede2;
+      --ink-soft: #d6cfc4;
+      --muted: #a1998e;
+      --border: rgba(243, 237, 226, 0.11);
+      --border-strong: rgba(243, 237, 226, 0.22);
+      --accent: #f59e0b;
+      --accent-strong: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.11);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.11);
+      --header-glass: rgba(19, 18, 16, 0.86);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain background texture */
+    .paper-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--accent-soft) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, var(--teal-soft) 0%, transparent 38%);
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 90;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      transform-origin: 0% 50%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--teal) 100%);
+    }
+
+    /* Sticky Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--header-glass);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .masthead-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .brand-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .active-chapter-chip {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 760px) {
+      .active-chapter-chip {
+        display: inline-flex;
+      }
+    }
+
+    .active-chapter-num {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .font-sizer {
+      display: none;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      padding: 2px;
+    }
+
+    @media (min-width: 540px) {
+      .font-sizer {
+        display: inline-flex;
+      }
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.34rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .theme-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .theme-opt {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s ease;
+    }
+
+    .theme-opt.active {
+      color: var(--ink);
+    }
+
+    .theme-pill-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: -1;
+    }
+
+    .chapters-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 479px) {
+      .masthead-inner {
+        padding: 0.65rem 0.9rem;
+        gap: 0.5rem;
+      }
+      .brand-link {
+        font-size: 0.9rem;
+      }
+      .theme-opt {
+        padding: 0.3rem 0.48rem;
+      }
+      .theme-opt span {
+        display: none;
+      }
+      .chapters-btn {
+        padding: 0.36rem 0.62rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Hero Section */
+    .hero-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4.75rem) 1.25rem 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+    }
+
+    .eyebrow-badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(180, 83, 9, 0.22);
+    }
+
+    .hero-title {
+      margin: 0 0 1rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-variation-settings: "opsz" 72;
+      font-size: clamp(2.45rem, 5.4vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1.6rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.22rem, 2.2vw, 1.62rem);
+      line-height: 1.4;
+      color: var(--ink-soft);
+      max-width: 38ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.35rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .meta-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .byline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    .acts-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 860px) {
+      .acts-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .act-card-btn {
+      text-align: left;
+      appearance: none;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.78rem 0.9rem;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .act-card-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .act-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.24rem;
+    }
+
+    .act-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.18rem;
+    }
+
+    .act-range {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Main Layout: Rail + Editorial Column */
+    .blog-layout {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 1080px) {
+      .blog-layout {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 3.5rem;
+        align-items: start;
+      }
+    }
+
+    .toc-rail {
+      display: none;
+    }
+
+    @media (min-width: 1080px) {
+      .toc-rail {
+        display: block;
+        position: sticky;
+        top: 4.9rem;
+        max-height: calc(100vh - 6rem);
+        overflow-y: auto;
+        padding-right: 0.5rem;
+        scrollbar-width: thin;
+      }
+    }
+
+    .toc-rail-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+      padding-left: 0.65rem;
+    }
+
+    .toc-act-group {
+      margin-bottom: 1rem;
+    }
+
+    .toc-act-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.25rem 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .toc-item {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      line-height: 1.35;
+      transition: color 0.2s ease;
+    }
+
+    .toc-item:hover {
+      color: var(--ink);
+    }
+
+    .toc-item.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .toc-active-pill {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      z-index: -1;
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Editorial Column */
+    .editorial-column {
+      max-width: 68ch;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1080px) {
+      .editorial-column {
+        margin: 0;
+      }
+    }
+
+    .essay-intro {
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prose-p {
+      font-family: var(--font-body);
+      font-size: var(--prose-size);
+      line-height: 1.78;
+      color: var(--ink-soft);
+      margin: 0 0 1.35rem;
+    }
+
+    .prose-p.lead-dropcap::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 4.1rem;
+      line-height: 0.84;
+      font-weight: 600;
+      color: var(--accent);
+      padding-right: 0.55rem;
+      padding-top: 0.22rem;
+    }
+
+    .prose-link {
+      color: var(--accent-strong);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(180, 83, 9, 0.45);
+      font-weight: 500;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .prose-link:hover {
+      color: var(--teal);
+      text-decoration-color: var(--teal);
+    }
+
+    /* Essay Sections */
+    .essay-section {
+      padding: 2.1rem 0 2.4rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .section-rule {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--border) 42%, transparent 100%);
+      transform-origin: left center;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.35rem;
+    }
+
+    .section-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(180, 83, 9, 0.2);
+    }
+
+    .section-index.constructive {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: rgba(15, 118, 110, 0.25);
+    }
+
+    .section-act-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-variation-settings: "opsz" 48;
+      font-size: clamp(1.62rem, 3vw, 2.18rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    /* Constitutional Marginalia Card */
+    .constitution-card {
+      margin: 1.25rem 0 1.5rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(15, 118, 110, 0.24);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .constitution-icon {
+      color: var(--teal);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .constitution-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal);
+      margin-bottom: 0.22rem;
+    }
+
+    .constitution-text {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Research Citation Cards */
+    .citation-stack {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1.4rem 0 0.5rem;
+    }
+
+    .citation-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .citation-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .citation-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.28rem;
+    }
+
+    .citation-title {
+      margin: 0 0 0.22rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .citation-finding {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .citation-ext {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+
+    /* Section 6 Commons Grid */
+    .commons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+      margin-top: 1.25rem;
+    }
+
+    .commons-card {
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .commons-card:hover {
+      border-color: var(--accent);
+    }
+
+    .commons-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .commons-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .commons-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .commons-card .prose-p {
+      margin-bottom: 0;
+      font-size: calc(var(--prose-size) * 0.96);
+    }
+
+    /* Section 10 Dialectic Split */
+    .dialectic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+      margin-top: 1.4rem;
+    }
+
+    @media (min-width: 660px) {
+      .dialectic-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dialectic-panel {
+      padding: 1.15rem 1.2rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .dialectic-panel.best {
+      border-top: 3px solid var(--teal);
+    }
+
+    .dialectic-panel.worst {
+      border-top: 3px solid var(--rose);
+    }
+
+    .dialectic-heading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.65rem;
+    }
+
+    .dialectic-panel.best .dialectic-heading {
+      color: var(--teal);
+    }
+
+    .dialectic-panel.worst .dialectic-heading {
+      color: var(--rose);
+    }
+
+    .dialectic-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.89rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .dialectic-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Section 11 Reforms Stack */
+    .reforms-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.35rem;
+    }
+
+    .reform-item {
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .reform-item.focused {
+      border-color: var(--teal);
+      background: var(--surface);
+    }
+
+    .reform-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .reform-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--teal-soft);
+      color: var(--teal);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .reform-title {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .reform-body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: calc(var(--prose-size) * 0.96);
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    /* Conclusion Pull Quote */
+    .closing-quote {
+      margin: 1.8rem 0 2rem;
+      padding: 1.5rem 1.5rem 1.5rem 1.65rem;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .closing-quote-text {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* Sources Footer Appendix */
+    .appendix {
+      margin-top: 2.5rem;
+      padding: 1.75rem 1.5rem;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .appendix-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .appendix-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .share-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .appendix-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .appendix-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .appendix-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Drawer Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 10, 9, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-panel {
+      width: min(390px, 92vw);
+      height: 100%;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      padding: 1.25rem;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* Back to Top Floating Button */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 80;
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.62rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem 3.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      .masthead, .toc-rail, .back-to-top, .acts-strip, .paper-backdrop {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .blog-layout {
+        display: block;
+      }
+      .editorial-column {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <!-- Instant first-paint static shell replaced cleanly once React + Framer Motion mounts -->
+    <main style="max-width:740px;margin:0 auto;padding:4rem 1.25rem;font-family:Georgia,serif;">
+      <p style="font-family:monospace;font-size:0.78rem;letter-spacing:0.1em;color:#b45309;text-transform:uppercase;">
+        Civic Essay · By Dheeraj · 14 Chapters
+      </p>
+      <h1 style="font-size:2.6rem;line-height:1.1;margin:0.5rem 0 0.8rem;">
+        Faith, Reason, and the Public Square
+      </h1>
+      <p style="font-size:1.3rem;font-style:italic;color:#44403c;margin:0 0 1.5rem;">
+        How Organized Religion Reshaped Modern India—and How We Can Reclaim Our Future
+      </p>
+      <p style="color:#78716c;font-family:sans-serif;font-size:0.92rem;">
+        Loading interactive essay experience…
+      </p>
+    </main>
+  </div>
+
+  <!-- Shared Structured Essay Data (supports both Framer Motion React app & offline static fallback) -->
+  <script id="essay-payload" type="application/json">
+  {
+    "title": "Faith, Reason, and the Public Square",
+    "subtitle": "How Organized Religion Reshaped Modern India—and How We Can Reclaim Our Future",
+    "author": "Dheeraj",
+    "intro": [
+      "Every society relies on shared stories to make sense of the world. For centuries, religion provided communities with moral frameworks, art, festivals, and comfort in times of grief. Yet in modern India, the line between private faith and public life has blurred so severely that religion no longer merely guides personal conscience—it dictates politics, classrooms, neighborhoods, friendships, and even the air we breathe.",
+      "When dogma overrides evidence and identity overrides humanity, society pays a steep price. Here is a comprehensive look at how unchecked religiosity has eroded the foundational pillars of modern Indian life—and how we can reclaim our future."
+    ],
+    "acts": [
+      { "id": "act-1", "label": "Act I", "name": "Mind & Childhood", "range": "Sections 01 – 04", "target": "sec-1" },
+      { "id": "act-2", "label": "Act II", "name": "The Public Commons", "range": "Sections 05 – 06", "target": "sec-5" },
+      { "id": "act-3", "label": "Act III", "name": "The Social Fabric", "range": "Sections 07 – 09", "target": "sec-7" },
+      { "id": "act-4", "label": "Act IV", "name": "Reckoning & Renewal", "range": "Sections 10 – 14", "target": "sec-10" }
+    ],
+    "sections": [
+      {
+        "id": "sec-1",
+        "num": 1,
+        "act": "Act I · Mind & Childhood",
+        "icon": "Microscope",
+        "tone": "critique",
+        "title": "How Religion Ruined Scientific Temper",
+        "constitution": {
+          "article": "Constitution of India · Article 51A(h)",
+          "quote": "Explicitly calls upon every citizen to develop a \"scientific temper, humanism and the spirit of inquiry and reform.\""
+        },
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Article 51A(h) of the Indian Constitution explicitly calls upon every citizen to develop a \"scientific temper, humanism and the spirit of inquiry and reform.\" Scientific temper is not about memorizing formulas; it is a method of thinking rooted in observation, experimentation, and piecing together answers step by step." }
+          ],
+          [
+            { "type": "text", "value": "That habit begins—or ends—in childhood. When a child naturally questions how the world works, and parents routinely shut down curiosity with \"Because God made it that way,\" the scientific method is slowly dismantled piece by piece. Instead of learning how to investigate, test, and reason through problems, children raised in deeply religious households are conditioned to accept a single supernatural explanation as the final answer, leaving them with a diminished scientific temper that often causes them to struggle academically and analytically later in life." }
+          ],
+          [
+            { "type": "text", "value": "Sociological research backs up this trade-off. A study led by sociologist " },
+            { "type": "link", "label": "John Bartkowski at the University of Texas at San Antonio", "url": "https://phys.org/news/2019-02-sociologists-impact-religion-child.html" },
+            { "type": "text", "value": "—analyzing longitudinal data on third-graders—found that while religious upbringing can foster interpersonal soft skills, parental religiosity is negatively associated with children's performance in reading, math, and science. As Bartkowski noted, religious environments often prioritize obedience and moral conformity at the expense of academic and analytical rigor." }
+          ],
+          [
+            { "type": "text", "value": "Over time, this early conditioning scales up into society at large: mythological stories are presented as literal science, pseudoscientific remedies receive institutional backing over peer-reviewed research, and rationalists who advocate for evidence-based thinking face marginalization." }
+          ]
+        ],
+        "citations": [
+          {
+            "tag": "Longitudinal Sociology Study",
+            "title": "John Bartkowski · University of Texas at San Antonio",
+            "finding": "Parental religiosity shows a negative association with children's reading, math, and science performance, prioritizing obedience over analytical rigor.",
+            "url": "https://phys.org/news/2019-02-sociologists-impact-religion-child.html"
+          }
+        ]
+      },
+      {
+        "id": "sec-2",
+        "num": 2,
+        "act": "Act I · Mind & Childhood",
+        "icon": "Brain",
+        "tone": "critique",
+        "title": "How Religion Ruined Critical Thinking",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Critical thinking thrives on asking \"How?\" and \"Why?\" Yet across major traditions—whether Hinduism, Islam, or Christianity—organized religion frequently replaces those questions with passive acceptance: \"It is what God wants,\" or \"It is a gift of God.\" Instead of investigating the unknown, religious dogma fills the gaps in our current scientific understanding with the existence of God. This runs directly counter to the scientific worldview, which holds that everything in the natural world can eventually be explained through evidence and inquiry—and if we don't have the answer today, it simply means we aren't there yet." }
+          ],
+          [
+            { "type": "text", "value": "When people are conditioned from childhood to treat miracles and divine intervention as default explanations, analytical effort takes a back seat. A " },
+            { "type": "link", "label": "2024 study by Solomon Kobina Korley at the University of Cape Coast, Ghana", "url": "https://rsisinternational.org/journals/ijriss/articles/exploring-the-impact-of-religious-beliefs-and-ethical-principles-on-undergraduate-students-critical-thinking-and-academic-performance-at-the-university-of-cape-coast-ghana/" },
+            { "type": "text", "value": ", examined how religious beliefs affect undergraduate students' critical thinking and academic habits. While faith offered students emotional resilience, the research highlighted a striking behavioral pattern: many students prioritized constant public prayer and hoped for miracles to pass exams or boost their grades—even praying over their books during quizzes—rather than relying on independent reasoning, problem-solving, and sustained academic effort. As the study noted, heavy reliance on divine intervention stands in sharp tension with humanist principles of personal autonomy, self-reliance, and critical inquiry." }
+          ],
+          [
+            { "type": "text", "value": "In public life, this habit of surrendering agency to dogma scales up into intellectual stagnation. Instead of demanding accountability on tangible issues like healthcare, jobs, and governance, society becomes easily distracted by emotional outrage, while legal tools and social pressure are used to silence literature, art, and rational debate that challenge orthodoxy." }
+          ]
+        ],
+        "citations": [
+          {
+            "tag": "Higher Education Research · 2024",
+            "title": "Solomon Kobina Korley · University of Cape Coast, Ghana (IJRISS)",
+            "finding": "Heavy reliance on miracles and prayer for exam outcomes stands in tension with personal autonomy, self-reliance, and critical inquiry.",
+            "url": "https://rsisinternational.org/journals/ijriss/articles/exploring-the-impact-of-religious-beliefs-and-ethical-principles-on-undergraduate-students-critical-thinking-and-academic-performance-at-the-university-of-cape-coast-ghana/"
+          }
+        ]
+      },
+      {
+        "id": "sec-3",
+        "num": 3,
+        "act": "Act I · Mind & Childhood",
+        "icon": "Baby",
+        "tone": "critique",
+        "title": "How Religion Ruined Childhood",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "A child’s mind enters the world like a blank canvas, ready to be painted with curiosity, empathy, and wonder. Yet when rigid religious identity is introduced too early as one of the dominant colors, that canvas quickly turns dark and gritty. Rather than letting children explore the world openly, early indoctrination fosters dogmatism, social segregation, and suspicion toward anyone who looks, prays, or lives differently." }
+          ],
+          [
+            { "type": "text", "value": "Developmental psychology in India shows just how early this conditioning takes root. A " },
+            { "type": "link", "label": "2025 study published in the International Journal of Indian Psychology", "url": "https://ijip.in/wp-content/uploads/2025/04/18.01.071.20251302.pdf" },
+            { "type": "text", "value": " by Vandana Tripathi and Prof. Rashmi Kumar examined Hindu and Muslim children aged 4 to 15 in Prayagraj. The researchers found that children begin categorizing people by religious cues—names, dress, symbols, and rituals—as early as preschool, with out-group prejudice peaking sharply between ages 7 and 9 as these identities become internalized. When children are segregated early into religious silos rather than exposed to shared human similarities, prejudice hardens before they are even old enough to question it." }
+          ],
+          [
+            { "type": "text", "value": "Religion can certainly play a positive role when it teaches basic kindness, empathy, and moral values. However, it becomes deeply damaging when parents treat religion as an alternative to science in their child’s life. " },
+            { "type": "link", "label": "Cognitive developmental research led by Ayse Payir, Paul Harris, and Kathleen Corriveau", "url": "https://columbiasamclab.weebly.com/uploads/5/9/0/6/59061709/payir_heiphetz_harris_corriveau_2022_dev_psych_unformatted.pdf" },
+            { "type": "text", "value": " demonstrates that while children raised in secular environments overwhelmingly turn to naturalistic, real-world solutions to fix problems, children raised in religious environments are far more likely to endorse supernatural or divine intervention (such as praying for a miracle) over practical, scientific cause-and-effect. A child deserves the freedom to ask questions and find answers grounded in both empathy and evidence—not fear and dogma." }
+          ]
+        ],
+        "citations": [
+          {
+            "tag": "Indian Developmental Psychology · 2025",
+            "title": "Vandana Tripathi & Prof. Rashmi Kumar · Prayagraj Study (IJIP)",
+            "finding": "Children categorize by religious cues from preschool, with out-group prejudice peaking sharply between ages 7 and 9.",
+            "url": "https://ijip.in/wp-content/uploads/2025/04/18.01.071.20251302.pdf"
+          },
+          {
+            "tag": "Cognitive Developmental Science · 2022",
+            "title": "Ayse Payir, Paul Harris & Kathleen Corriveau",
+            "finding": "Secular-raised children favor naturalistic cause-and-effect solutions, while religiously raised children more often endorse divine intervention.",
+            "url": "https://columbiasamclab.weebly.com/uploads/5/9/0/6/59061709/payir_heiphetz_harris_corriveau_2022_dev_psych_unformatted.pdf"
+          }
+        ]
+      },
+      {
+        "id": "sec-4",
+        "num": 4,
+        "act": "Act I · Mind & Childhood",
+        "icon": "GraduationCap",
+        "tone": "critique",
+        "title": "How Religion Ruined Schools",
+        "constitution": {
+          "article": "Constitution of India · Article 28",
+          "quote": "Designed specifically to keep state-funded educational institutions free from religious instruction."
+        },
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Schools are meant to be neutral spaces dedicated to universal knowledge, rational inquiry, and equal opportunity for every child. Yet when religion takes root inside school walls, educational institutions become intoxicated by theological conformity—manifesting in daily school prayers, mandatory religious chants, and even performing rituals like yajnas (yag) on campus to promote faith." }
+          ],
+          [
+            { "type": "text", "value": "Rather than cultivating scientific curiosity and shared civic identity, institutionalized rituals turn classrooms into spaces of religious conditioning. In India, where Article 28 of the Constitution was specifically designed to keep state-funded educational institutions free from religious instruction, the normalization of daily devotional assemblies and campus rituals blurs the boundary between education and indoctrination—alienating students from minority or non-religious backgrounds while teaching young minds to revere authority over evidence." }
+          ]
+        ]
+      },
+      {
+        "id": "sec-5",
+        "num": 5,
+        "act": "Act II · The Public Commons",
+        "icon": "Landmark",
+        "tone": "critique",
+        "title": "How Religion Became Central to Politics",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "In a healthy democracy, politics is supposed to be a marketplace of ideas—a contest over who can build better hospitals, create more jobs, fix crumbling roads, and strengthen public education. Yet in India, religion has become the ultimate political shortcut. Why spend years solving complex economic problems when emotional appeals to faith and identity can mobilize millions of voters overnight?" }
+          ],
+          [
+            { "type": "text", "value": "When political survival depends on religious polarization, governance takes a back seat to spectacle. Election campaigns routinely pivot away from inflation, unemployment, and agrarian distress toward temple-mosque disputes, dietary policing, and manufactured fears that one's faith is \"in danger.\" As long as citizens vote primarily as members of a religious flock rather than as taxpaying stakeholders demanding accountability, politicians face zero pressure to deliver real material progress." }
+          ]
+        ]
+      },
+      {
+        "id": "sec-6",
+        "num": 6,
+        "act": "Act II · The Public Commons",
+        "icon": "Waves",
+        "tone": "critique",
+        "title": "How Religion Ruined Rivers, Streets, and the Atmosphere",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "There is a striking irony in a culture that worships rivers as sacred mothers and reveres nature in scripture, yet treats the physical environment as a dumping ground in the name of devotion. When ritual compliance overrides civic responsibility, shared public ecosystems pay the price:" }
+          ]
+        ],
+        "commonsCards": [
+          {
+            "icon": "Waves",
+            "title": "Rivers",
+            "body": "Sacred waterways like the Ganga and Yamuna are choked every year with non-biodegradable Plaster of Paris idols, toxic chemical paints, plastic wrappings, and ritual waste—turning revered waters into frothing, ecologically dead hazards."
+          },
+          {
+            "icon": "Route",
+            "title": "Streets",
+            "body": "Unregulated religious processions, makeshift pandals, and shrines erected on public roads routinely paralyze urban traffic, block ambulances, and encroach upon spaces meant for every citizen."
+          },
+          {
+            "icon": "Wind",
+            "title": "Atmosphere",
+            "body": "High-decibel loudspeakers blaring at dawn and late into the night, paired with massive bursts of firecrackers during festivals, push noise levels and Air Quality Index (AQI) readings into hazardous territory—inflicting respiratory distress and sleep deprivation on children, the elderly, and animals alike."
+          }
+        ]
+      },
+      {
+        "id": "sec-7",
+        "num": 7,
+        "act": "Act III · The Social Fabric",
+        "icon": "HeartHandshake",
+        "tone": "critique",
+        "title": "How Religion Ruined Friendships",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "One of the quietest tragedies of religious polarization is what it has done to everyday human relationships. For generations, neighbors in Indian towns and cities shared festival sweets, attended each other's weddings, and stood by one another during family crises without reducing their bond to a religious label." }
+          ],
+          [
+            { "type": "text", "value": "Today, that easy warmth is increasingly replaced by cautious silence. Fueled by partisan television debates and toxic WhatsApp forwards, childhood friends now tiptoe around sensitive topics—or worse, view one another through a lens of suspicion. Questions of loyalty, patriotism, and dietary habits creep into casual conversations, turning genuine friendships into fragile alliances that fracture the moment a political headline sparks outrage." }
+          ]
+        ]
+      },
+      {
+        "id": "sec-8",
+        "num": 8,
+        "act": "Act III · The Social Fabric",
+        "icon": "Users",
+        "tone": "critique",
+        "title": "How Religion Segregated People",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Segregation in India rarely needs formal laws to survive; it is enforced quietly through everyday social gatekeeping. Across major cities, housing societies routinely deny homes to families based on their faith or food habits—often using \"vegetarians only\" rules as polite proxies to exclude religious minorities and lower castes." }
+          ],
+          [
+            { "type": "text", "value": "This separation extends from cradle to grave. Strict endogamy enforces marriage strictly within narrow religious and caste boundaries, backed by family ostracization and moral policing against interfaith couples. When communities live in isolated ghettos, send their children to separate schools, and even boycott businesses owned by people of other faiths, unfamiliarity breeds fear—and fear makes it effortless to dehumanize \"the other.\"" }
+          ]
+        ]
+      },
+      {
+        "id": "sec-9",
+        "num": 9,
+        "act": "Act III · The Social Fabric",
+        "icon": "UserX",
+        "tone": "critique",
+        "title": "How Religion Developed Hate Toward the Non-Religious",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "While religious communities frequently clash with one another, they often share a remarkably unified hostility toward atheists, agnostics, and rationalists. Because society has been conditioned to believe that morality comes solely from fear of God, karma, or divine punishment, anyone who lives without religion is immediately viewed with distrust—labeled as arrogant, immoral, or dangerous to the social fabric." }
+          ],
+          [
+            { "type": "text", "value": "In India, declaring oneself non-religious carries heavy social and bureaucratic friction. Rationalists face relentless family pressure to perform rituals they do not believe in, exclusion from family milestones, and official paperwork—from school admissions to census forms—that stubbornly demands a religious box be ticked. Worse still, prominent Indian rationalists and anti-superstition thinkers who dared to question blind faith have paid with their livelihoods, their safety, and even their lives." }
+          ]
+        ]
+      },
+      {
+        "id": "sec-10",
+        "num": 10,
+        "act": "Act IV · Reckoning & Renewal",
+        "icon": "Scale",
+        "tone": "constructive",
+        "title": "The Goods and Bads of Religion",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Any honest critique must acknowledge why religion has endured across human history. At its best, personal faith offers profound psychological comfort when people confront grief, illness, and mortality. It builds tight-knit communities that rally around families in times of loss, inspires charitable kitchens and hospitals that feed and heal the poor, and has given humanity extraordinary traditions of classical music, architecture, poetry, and philosophy." }
+          ],
+          [
+            { "type": "text", "value": "At its worst, however, unchecked organized religion institutionalizes patriarchy and caste hierarchy, enables financial and emotional exploitation by self-styled godmen, stifles scientific curiosity, and supplies moral justification for tribalism and violence. The problem is never quiet personal spirituality—it is institutional dogma and the weaponization of faith in public life." }
+          ]
+        ],
+        "dialectic": {
+          "best": [
+            "Psychological comfort through grief, illness, and mortality",
+            "Tight-knit mutual support in times of family loss",
+            "Charitable kitchens and hospitals serving the poor",
+            "Traditions of classical music, architecture, poetry, and philosophy"
+          ],
+          "worst": [
+            "Institutionalized patriarchy and caste hierarchy",
+            "Financial and emotional exploitation by self-styled godmen",
+            "Stifled scientific curiosity and critical inquiry",
+            "Moral justification for tribalism and public violence"
+          ]
+        }
+      },
+      {
+        "id": "sec-11",
+        "num": 11,
+        "act": "Act IV · Reckoning & Renewal",
+        "icon": "ShieldCheck",
+        "tone": "constructive",
+        "title": "How It Can Be Corrected",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Reversing the damage requires both structural guardrails and a cultural shift in how we view citizenship:" }
+          ]
+        ],
+        "reforms": [
+          {
+            "num": "01",
+            "title": "Strict Separation of State and Religion",
+            "body": "Governments must remain fiercely neutral—neither spending taxpayer money on religious spectacles nor allowing religious texts to dictate laws and school curricula."
+          },
+          {
+            "num": "02",
+            "title": "Equal Enforcement of Civic Laws",
+            "body": "Noise ordinances, anti-pollution laws, and traffic regulations must apply uniformly to every public gathering, regardless of which deity or community is being celebrated."
+          },
+          {
+            "num": "03",
+            "title": "Reform in Education",
+            "body": "Schools must return to their constitutional mandate—teaching scientific methodology, critical reasoning, and shared civic ethics rather than daily religious rituals."
+          },
+          {
+            "num": "04",
+            "title": "Normalizing Dissent and Skepticism",
+            "body": "Society must protect the right to question, satirize, and step away from religion without facing legal harassment or social ostracization."
+          }
+        ]
+      },
+      {
+        "id": "sec-12",
+        "num": 12,
+        "act": "Act IV · Reckoning & Renewal",
+        "icon": "Sparkles",
+        "tone": "constructive",
+        "title": "How Religion Should Be Celebrated",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Festivals are meant to bring light and joy into human life, not noise, pollution, and intimidation. Religion does not need to be erased from cultural memory; it simply needs to be celebrated with civic grace and empathy." }
+          ],
+          [
+            { "type": "text", "value": "True celebration means keeping devotion personal and joyful—using biodegradable materials that do not poison rivers, respecting decibel limits so neighbors can sleep in peace, keeping public roads open for commuters and ambulances, and channeling festival energy into shared meals, music, art, and charity rather than aggressive displays of communal dominance." }
+          ]
+        ]
+      },
+      {
+        "id": "sec-13",
+        "num": 13,
+        "act": "Act IV · Reckoning & Renewal",
+        "icon": "Flame",
+        "tone": "constructive",
+        "title": "How Religion Can Be Improved for Those Who Follow It",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "For millions who find genuine comfort in faith, religion becomes far healthier when it evolves from outward ritualism to inward ethics. Reform from within means encouraging believers to ask questions rather than fear doubt, rejecting regressive practices tied to caste and gender inequality, and reading ancient scriptures as philosophical metaphors rather than literal science textbooks." }
+          ],
+          [
+            { "type": "text", "value": "When faith is measured by how kindly a person treats their neighbors, how honestly they live, and how fiercely they protect the vulnerable—rather than how loudly they chant in the streets—religion transforms from a source of conflict into a quiet force for personal integrity." }
+          ]
+        ]
+      },
+      {
+        "id": "sec-14",
+        "num": 14,
+        "act": "Act IV · Reckoning & Renewal",
+        "icon": "Compass",
+        "tone": "constructive",
+        "title": "Conclusion",
+        "paragraphs": [
+          [
+            { "type": "text", "value": "Religion was created by human beings to make sense of an uncertain universe and bind communities together in mutual care. Yet when dogma is placed above reason, and religious identity is placed above shared humanity, faith destroys the very society it was meant to nurture." }
+          ],
+          [
+            { "type": "text", "value": "Reclaiming India's future does not require erasing our rich cultural heritage. It requires putting scientific temper, critical thinking, empathy, and constitutional citizenship back at the center of public life. Only when religion remains a private compass for the individual—and reason, evidence, and equal rights govern the public square—can a diverse nation truly thrive." }
+          ]
+        ],
+        "closingQuote": "Only when religion remains a private compass for the individual—and reason, evidence, and equal rights govern the public square—can a diverse nation truly thrive."
+      }
+    ]
+  }
+  </script>
+
+  <!-- React 18 + Framer Motion Application -->
+  <script type="module">
+    import React, { useState, useEffect, useMemo } from "react";
+    import { createRoot } from "react-dom/client";
+    import htm from "htm";
+    import {
+      motion,
+      AnimatePresence,
+      MotionConfig,
+      useScroll,
+      useSpring
+    } from "framer-motion";
+    import {
+      BookOpen, Sun, Moon, ArrowUp, Menu, X, ExternalLink,
+      Scale, Compass, Waves, Route, Wind, GraduationCap,
+      Landmark, HeartHandshake, ShieldCheck, Microscope, Brain,
+      Baby, Users, UserX, Copy, Check, Flame, Sparkles, Minus, Plus
+    } from "lucide-react";
+
+    const html = htm.bind(React.createElement);
+    const data = JSON.parse(document.getElementById("essay-payload").textContent);
+
+    const ICON_MAP = {
+      Microscope, Brain, Baby, GraduationCap, Landmark, Waves,
+      Route, Wind, HeartHandshake, Users, UserX, Scale,
+      ShieldCheck, Sparkles, Flame, Compass
+    };
+
+    function countWords(essay) {
+      let words = 0;
+      const tally = (str) => {
+        if (!str) return;
+        words += str.trim().split(/\s+/).filter(Boolean).length;
+      };
+      tally(essay.title);
+      tally(essay.subtitle);
+      essay.intro.forEach(tally);
+      essay.sections.forEach((sec) => {
+        tally(sec.title);
+        sec.paragraphs.forEach((segs) => segs.forEach((s) => tally(s.value || s.label)));
+        if (sec.commonsCards) sec.commonsCards.forEach((c) => { tally(c.title); tally(c.body); });
+        if (sec.reforms) sec.reforms.forEach((r) => { tally(r.title); tally(r.body); });
+      });
+      return words;
+    }
+
+    function RichParagraph({ segments, dropcap = false }) {
+      return html`
+        <p className=${dropcap ? "prose-p lead-dropcap" : "prose-p"}>
+          ${segments.map((seg, i) =>
+            seg.type === "link"
+              ? html`<a
+                  key=${i}
+                  href=${seg.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="prose-link"
+                >${seg.label}</a>`
+              : html`<${React.Fragment} key=${i}>${seg.value}<//>`
+          )}
+        </p>
+      `;
+    }
+
+    function EssaySection({ section, focusedReform, setFocusedReform }) {
+      const Icon = ICON_MAP[section.icon] || BookOpen;
+      const isConstructive = section.tone === "constructive";
+
+      return html`
+        <${motion.section}
+          id=${section.id}
+          data-section-id=${section.id}
+          className="essay-section"
+          initial=${{ opacity: 0, y: 26 }}
+          whileInView=${{ opacity: 1, y: 0 }}
+          viewport=${{ once: true, amount: 0.08 }}
+          transition=${{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <${motion.div}
+            className="section-rule"
+            initial=${{ scaleX: 0 }}
+            whileInView=${{ scaleX: 1 }}
+            viewport=${{ once: true, amount: 0.4 }}
+            transition=${{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          />
+
+          <header className="section-header">
+            <div className="section-kicker">
+              <span className=${isConstructive ? "section-index constructive" : "section-index"}>
+                <${Icon} size=${13} />
+                <span>${String(section.num).padStart(2, "0")}</span>
+              </span>
+              <span className="section-act-tag">${section.act}</span>
+            </div>
+            <h2 className="section-title">${section.num}. ${section.title}</h2>
+          </header>
+
+          ${section.constitution && html`
+            <${motion.aside}
+              className="constitution-card"
+              whileHover=${{ y: -2 }}
+              transition=${{ type: "spring", stiffness: 320, damping: 24 }}
+            >
+              <${Scale} size=${19} className="constitution-icon" />
+              <div>
+                <div className="constitution-label">${section.constitution.article}</div>
+                <p className="constitution-text">${section.constitution.quote}</p>
+              </div>
+            <//>
+          `}
+
+          ${section.paragraphs.map((segs, idx) => html`
+            <${RichParagraph} key=${idx} segments=${segs} />
+          `)}
+
+          ${section.commonsCards && html`
+            <div className="commons-grid">
+              ${section.commonsCards.map((card, idx) => {
+                const CardIcon = ICON_MAP[card.icon] || Waves;
+                return html`
+                  <${motion.article}
+                    key=${card.title}
+                    className="commons-card"
+                    initial=${{ opacity: 0, y: 18 }}
+                    whileInView=${{ opacity: 1, y: 0 }}
+                    viewport=${{ once: true, amount: 0.2 }}
+                    transition=${{ duration: 0.45, delay: idx * 0.08 }}
+                    whileHover=${{ y: -3 }}
+                  >
+                    <div className="commons-head">
+                      <div className="commons-badge"><${CardIcon} size=${17} /></div>
+                      <h3 className="commons-title">${card.title}</h3>
+                    </div>
+                    <p className="prose-p">${card.body}</p>
+                  <//>
+                `;
+              })}
+            </div>
+          `}
+
+          ${section.dialectic && html`
+            <div className="dialectic-grid">
+              <${motion.div}
+                className="dialectic-panel best"
+                whileHover=${{ y: -2 }}
+                transition=${{ type: "spring", stiffness: 320, damping: 24 }}
+              >
+                <h3 className="dialectic-heading">Personal Faith · At Its Best</h3>
+                <ul className="dialectic-list">
+                  ${section.dialectic.best.map((item, i) => html`<li key=${i}>${item}</li>`)}
+                </ul>
+              <//>
+              <${motion.div}
+                className="dialectic-panel worst"
+                whileHover=${{ y: -2 }}
+                transition=${{ type: "spring", stiffness: 320, damping: 24 }}
+              >
+                <h3 className="dialectic-heading">Unchecked Dogma · At Its Worst</h3>
+                <ul className="dialectic-list">
+                  ${section.dialectic.worst.map((item, i) => html`<li key=${i}>${item}</li>`)}
+                </ul>
+              <//>
+            </div>
+          `}
+
+          ${section.reforms && html`
+            <div className="reforms-list">
+              ${section.reforms.map((reform, idx) => {
+                const isFocused = focusedReform === reform.num;
+                return html`
+                  <${motion.div}
+                    key=${reform.num}
+                    layout
+                    className=${isFocused ? "reform-item focused" : "reform-item"}
+                    initial=${{ opacity: 0, y: 16 }}
+                    whileInView=${{ opacity: 1, y: 0 }}
+                    viewport=${{ once: true, amount: 0.2 }}
+                    transition=${{ duration: 0.42, delay: idx * 0.07 }}
+                    whileHover=${{ y: -2 }}
+                    whileTap=${{ scale: 0.995 }}
+                    onClick=${() => setFocusedReform(isFocused ? null : reform.num)}
+                    role="button"
+                    tabIndex=${0}
+                    onKeyDown=${(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setFocusedReform(isFocused ? null : reform.num);
+                      }
+                    }}
+                  >
+                    <div className="reform-top">
+                      <span className="reform-num">${reform.num}</span>
+                      <div>
+                        <h3 className="reform-title">${idx + 1}. ${reform.title}</h3>
+                        <p className="reform-body">${reform.body}</p>
+                      </div>
+                    </div>
+                  <//>
+                `;
+              })}
+            </div>
+          `}
+
+          ${section.citations && html`
+            <div className="citation-stack">
+              ${section.citations.map((c, idx) => html`
+                <${motion.a}
+                  key=${idx}
+                  href=${c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="citation-card"
+                  whileHover=${{ y: -2 }}
+                  whileTap=${{ scale: 0.995 }}
+                  transition=${{ type: "spring", stiffness: 340, damping: 25 }}
+                >
+                  <div>
+                    <span className="citation-tag">${c.tag}</span>
+                    <h3 className="citation-title">${c.title}</h3>
+                    <p className="citation-finding">${c.finding}</p>
+                  </div>
+                  <${ExternalLink} size=${16} className="citation-ext" />
+                <//>
+              `)}
+            </div>
+          `}
+
+          ${section.closingQuote && html`
+            <${motion.blockquote}
+              className="closing-quote"
+              initial=${{ opacity: 0, scale: 0.98 }}
+              whileInView=${{ opacity: 1, scale: 1 }}
+              viewport=${{ once: true, amount: 0.3 }}
+              transition=${{ duration: 0.55 }}
+            >
+              <p className="closing-quote-text">“${section.closingQuote}”</p>
+            <//>
+          `}
+        <//>
+      `;
+    }
+
+    function App() {
+      const [theme, setTheme] = useState("paper");
+      const [fontScale, setFontScale] = useState(1.175);
+      const [activeId, setActiveId] = useState("sec-1");
+      const [drawerOpen, setDrawerOpen] = useState(false);
+      const [showTopBtn, setShowTopBtn] = useState(false);
+      const [focusedReform, setFocusedReform] = useState(null);
+      const [copied, setCopied] = useState(false);
+
+      const { scrollYProgress, scrollY } = useScroll();
+      const smoothProgress = useSpring(scrollYProgress, {
+        stiffness: 220,
+        damping: 32,
+        restDelta: 0.001
+      });
+
+      const wordCount = useMemo(() => countWords(data), []);
+      const readMinutes = Math.max(8, Math.ceil(wordCount / 215));
+
+      const allCitations = useMemo(
+        () => data.sections.flatMap((s) => (s.citations || []).map((c) => ({ ...c, secNum: s.num }))),
+        []
+      );
+
+      const actGroups = useMemo(() => {
+        const groups = [];
+        for (const sec of data.sections) {
+          let last = groups[groups.length - 1];
+          if (!last || last.act !== sec.act) {
+            last = { act: sec.act, items: [] };
+            groups.push(last);
+          }
+          last.items.push(sec);
+        }
+        return groups;
+      }, []);
+
+      const activeSection = useMemo(
+        () => data.sections.find((s) => s.id === activeId) || data.sections[0],
+        [activeId]
+      );
+
+      useEffect(() => {
+        document.documentElement.setAttribute("data-theme", theme);
+      }, [theme]);
+
+      useEffect(() => {
+        document.documentElement.style.setProperty("--prose-size", `${fontScale}rem`);
+      }, [fontScale]);
+
+      useEffect(() => {
+        const unsub = scrollY.on("change", (latest) => {
+          setShowTopBtn(latest > 520);
+        });
+        return () => unsub();
+      }, [scrollY]);
+
+      useEffect(() => {
+        const elems = Array.from(document.querySelectorAll("[data-section-id]"));
+        if (!elems.length) return;
+        const obs = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setActiveId(visible[0].target.getAttribute("data-section-id"));
+            }
+          },
+          { rootMargin: "-18% 0px -68% 0px", threshold: [0, 0.1] }
+        );
+        elems.forEach((el) => obs.observe(el));
+        return () => obs.disconnect();
+      }, []);
+
+      const scrollToId = (id) => {
+        setDrawerOpen(false);
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      const copyShareText = async () => {
+        const text = `${data.title} (By ${data.author}) — ${data.subtitle}\n${window.location.href}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2200);
+        } catch {
+          setCopied(false);
+        }
+      };
+
+      return html`
+        <${MotionConfig} reducedMotion="user">
+          <div className="paper-backdrop" aria-hidden="true" />
+
+          <div className="progress-track" aria-hidden="true">
+            <${motion.div} className="progress-bar" style=${{ scaleX: smoothProgress }} />
+          </div>
+
+          <!-- Sticky Masthead -->
+          <header className="masthead">
+            <div className="masthead-inner">
+              <div className="brand-group">
+                <button
+                  type="button"
+                  className="brand-link"
+                  onClick=${() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                >
+                  <span className="brand-dot"><${Compass} size=${15} /></span>
+                  <span>Public Square Essay</span>
+                </button>
+
+                <div className="active-chapter-chip" aria-live="polite">
+                  <span className="active-chapter-num">
+                    ${String(activeSection.num).padStart(2, "0")}/14
+                  </span>
+                  <${AnimatePresence} mode="wait">
+                    <${motion.span}
+                      key=${activeSection.id}
+                      initial=${{ opacity: 0, y: 6 }}
+                      animate=${{ opacity: 1, y: 0 }}
+                      exit=${{ opacity: 0, y: -6 }}
+                      transition=${{ duration: 0.18 }}
+                      style=${{ overflow: "hidden", textOverflow: "ellipsis" }}
+                    >
+                      ${activeSection.title}
+                    <//>
+                  <//>
+                </div>
+              </div>
+
+              <div className="controls-group">
+                <div className="font-sizer" role="group" aria-label="Adjust text size">
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    title="Decrease text size"
+                    onClick=${() => setFontScale((s) => Math.max(0.98, +(s - 0.06).toFixed(2)))}
+                  >
+                    <${Minus} size=${13} />A
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    title="Increase text size"
+                    onClick=${() => setFontScale((s) => Math.min(1.42, +(s + 0.06).toFixed(2)))}
+                  >
+                    <${Plus} size=${13} />A
+                  </button>
+                </div>
+
+                <div className="theme-toggle" role="group" aria-label="Reading theme">
+                  ${[
+                    { id: "paper", label: "Paper", Icon: Sun },
+                    { id: "ink", label: "Ink", Icon: Moon }
+                  ].map(({ id, label, Icon }) => html`
+                    <button
+                      key=${id}
+                      type="button"
+                      className=${theme === id ? "theme-opt active" : "theme-opt"}
+                      onClick=${() => setTheme(id)}
+                    >
+                      ${theme === id && html`
+                        <${motion.span}
+                          layoutId="themePill"
+                          className="theme-pill-bg"
+                          transition=${{ type: "spring", stiffness: 380, damping: 28 }}
+                        />
+                      `}
+                      <${Icon} size=${13} />
+                      <span>${label}</span>
+                    </button>
+                  `)}
+                </div>
+
+                <button
+                  type="button"
+                  className="chapters-btn"
+                  onClick=${() => setDrawerOpen(true)}
+                >
+                  <${Menu} size=${14} />
+                  <span>Chapters</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Hero -->
+          <section className="hero-shell">
+            <div className="hero-grid">
+              <div>
+                <${motion.div}
+                  className="eyebrow"
+                  initial=${{ opacity: 0, y: 12 }}
+                  animate=${{ opacity: 1, y: 0 }}
+                  transition=${{ duration: 0.5 }}
+                >
+                  <span className="eyebrow-badge">Long-Form Essay</span>
+                  <span>Modern India · Constitutional Humanism</span>
+                <//>
+
+                <${motion.h1}
+                  className="hero-title"
+                  initial=${{ opacity: 0, y: 18 }}
+                  animate=${{ opacity: 1, y: 0 }}
+                  transition=${{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  ${data.title}
+                <//>
+
+                <${motion.p}
+                  className="hero-subtitle"
+                  initial=${{ opacity: 0, y: 16 }}
+                  animate=${{ opacity: 1, y: 0 }}
+                  transition=${{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  ${data.subtitle}
+                <//>
+
+                <${motion.div}
+                  className="hero-meta"
+                  initial=${{ opacity: 0 }}
+                  animate=${{ opacity: 1 }}
+                  transition=${{ duration: 0.5, delay: 0.24 }}
+                >
+                  <span className="byline-pill">Written by <strong>${data.author}</strong></span>
+                  <span className="meta-item"><${BookOpen} size=${15} /> <strong>${readMinutes} min</strong> read (${wordCount.toLocaleString()} words)</span>
+                  <span className="meta-item"><strong>14</strong> chapters</span>
+                  <span className="meta-item"><strong>4</strong> peer-reviewed studies</span>
+                  <span className="meta-item"><strong>Art. 51A(h) & Art. 28</strong></span>
+                <//>
+              </div>
+            </div>
+
+            <div className="acts-strip">
+              ${data.acts.map((act, idx) => html`
+                <${motion.button}
+                  key=${act.id}
+                  type="button"
+                  className="act-card-btn"
+                  initial=${{ opacity: 0, y: 14 }}
+                  animate=${{ opacity: 1, y: 0 }}
+                  transition=${{ duration: 0.45, delay: 0.28 + idx * 0.06 }}
+                  whileHover=${{ y: -3 }}
+                  whileTap=${{ scale: 0.985 }}
+                  onClick=${() => scrollToId(act.target)}
+                >
+                  <span className="act-num">${act.label}</span>
+                  <span className="act-name">${act.name}</span>
+                  <span className="act-range">${act.range}</span>
+                <//>
+              `)}
+            </div>
+          </section>
+
+          <!-- Main Blog Grid -->
+          <div className="blog-layout">
+            <aside className="toc-rail" aria-label="Essay chapters">
+              <p className="toc-rail-title">Contents · 14 Chapters</p>
+              ${actGroups.map((group) => html`
+                <div key=${group.act} className="toc-act-group">
+                  <div className="toc-act-label">${group.act}</div>
+                  ${group.items.map((sec) => {
+                    const isActive = activeId === sec.id;
+                    return html`
+                      <button
+                        key=${sec.id}
+                        type="button"
+                        className=${isActive ? "toc-item active" : "toc-item"}
+                        onClick=${() => scrollToId(sec.id)}
+                      >
+                        ${isActive && html`
+                          <${motion.span}
+                            layoutId="tocActiveIndicator"
+                            className="toc-active-pill"
+                            transition=${{ type: "spring", stiffness: 360, damping: 30 }}
+                          />
+                        `}
+                        <span className="toc-num">${String(sec.num).padStart(2, "0")}</span>
+                        <span>${sec.title}</span>
+                      </button>
+                    `;
+                  })}
+                </div>
+              `)}
+            </aside>
+
+            <main className="editorial-column">
+              <!-- Opening Lead -->
+              <${motion.div}
+                className="essay-intro"
+                initial=${{ opacity: 0, y: 16 }}
+                animate=${{ opacity: 1, y: 0 }}
+                transition=${{ duration: 0.55, delay: 0.22 }}
+              >
+                ${data.intro.map((para, idx) => html`
+                  <${RichParagraph}
+                    key=${idx}
+                    dropcap=${idx === 0}
+                    segments=${[{ type: "text", value: para }]}
+                  />
+                `)}
+              <//>
+
+              <!-- 14 Essay Sections -->
+              ${data.sections.map((section) => html`
+                <${EssaySection}
+                  key=${section.id}
+                  section=${section}
+                  focusedReform=${focusedReform}
+                  setFocusedReform=${setFocusedReform}
+                />
+              `)}
+
+              <!-- Sources & Citations Appendix -->
+              <section className="appendix" id="sources">
+                <div className="appendix-header">
+                  <h2 className="appendix-title">Cited Studies & References</h2>
+                  <${motion.button}
+                    type="button"
+                    className="share-btn"
+                    whileHover=${{ y: -1 }}
+                    whileTap=${{ scale: 0.97 }}
+                    onClick=${copyShareText}
+                  >
+                    ${copied ? html`<${Check} size=${14} />` : html`<${Copy} size=${14} />`}
+                    <span>${copied ? "Title Copied" : "Copy Essay Title"}</span>
+                  <//>
+                </div>
+                <ol className="appendix-list">
+                  ${allCitations.map((cite, idx) => html`
+                    <li key=${idx} className="appendix-item">
+                      <span className="appendix-num">[§${cite.secNum}]</span>
+                      <div>
+                        <strong>${cite.title}</strong> — ${cite.finding}
+                        ${" "}
+                        <a
+                          href=${cite.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="prose-link"
+                        >
+                          Read source ↗
+                        </a>
+                      </div>
+                    </li>
+                  `)}
+                </ol>
+              </section>
+            </main>
+          </div>
+
+          <footer className="site-footer">
+            Written by ${data.author} · Faith, Reason, and the Public Square
+          </footer>
+
+          <!-- Floating Back to Top -->
+          <${AnimatePresence}>
+            ${showTopBtn && html`
+              <${motion.button}
+                type="button"
+                className="back-to-top"
+                initial=${{ opacity: 0, y: 18, scale: 0.9 }}
+                animate=${{ opacity: 1, y: 0, scale: 1 }}
+                exit=${{ opacity: 0, y: 18, scale: 0.9 }}
+                whileHover=${{ y: -2 }}
+                whileTap=${{ scale: 0.96 }}
+                transition=${{ type: "spring", stiffness: 320, damping: 24 }}
+                onClick=${() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              >
+                <${ArrowUp} size=${15} />
+                <span>Top</span>
+              <//>
+            `}
+          <//>
+
+          <!-- Mobile / Quick Chapter Drawer -->
+          <${AnimatePresence}>
+            ${drawerOpen && html`
+              <${motion.div}
+                className="drawer-backdrop"
+                initial=${{ opacity: 0 }}
+                animate=${{ opacity: 1 }}
+                exit=${{ opacity: 0 }}
+                onClick=${() => setDrawerOpen(false)}
+              >
+                <${motion.nav}
+                  className="drawer-panel"
+                  aria-label="All Chapters"
+                  initial=${{ x: "100%" }}
+                  animate=${{ x: 0 }}
+                  exit=${{ x: "100%" }}
+                  transition=${{ type: "spring", stiffness: 330, damping: 32 }}
+                  onClick=${(e) => e.stopPropagation()}
+                >
+                  <div className="drawer-head">
+                    <h2 className="drawer-title">All 14 Chapters</h2>
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      aria-label="Close chapters drawer"
+                      onClick=${() => setDrawerOpen(false)}
+                    >
+                      <${X} size=${18} />
+                    </button>
+                  </div>
+                  ${actGroups.map((group) => html`
+                    <div key=${group.act} className="toc-act-group">
+                      <div className="toc-act-label">${group.act}</div>
+                      ${group.items.map((sec) => html`
+                        <button
+                          key=${sec.id}
+                          type="button"
+                          className=${activeId === sec.id ? "toc-item active" : "toc-item"}
+                          style=${activeId === sec.id ? { background: "var(--surface)", border: "1px solid var(--border)" } : undefined}
+                          onClick=${() => scrollToId(sec.id)}
+                        >
+                          <span className="toc-num">${String(sec.num).padStart(2, "0")}</span>
+                          <span>${sec.title}</span>
+                        </button>
+                      `)}
+                    </div>
+                  `)}
+                <//>
+              <//>
+            `}
+          <//>
+        <//>
+      `;
+    }
+
+    const root = createRoot(document.getElementById("root"));
+    root.render(html`<${App} />`);
+    window.__ESSAY_MOUNTED__ = true;
+  </script>
+
+  <!-- Graceful Offline Static Fallback if CDN Modules Cannot Be Loaded -->
+  <script>
+    window.setTimeout(function () {
+      if (window.__ESSAY_MOUNTED__) return;
+      try {
+        var data = JSON.parse(document.getElementById("essay-payload").textContent);
+        var root = document.getElementById("root");
+        var htmlOut = '<article style="max-width:740px;margin:0 auto;padding:3rem 1.25rem;font-family:Georgia,serif;line-height:1.75;">';
+        htmlOut += '<h1 style="font-size:2.4rem;line-height:1.15;margin-bottom:0.5rem;">' + data.title + '</h1>';
+        htmlOut += '<p style="font-size:1.25rem;font-style:italic;color:#57534e;margin-bottom:0.75rem;">' + data.subtitle + '</p>';
+        htmlOut += '<p style="font-family:sans-serif;font-size:0.9rem;color:#78716c;margin-bottom:2rem;">Written by <strong>' + data.author + '</strong></p>';
+        data.intro.forEach(function (p) { htmlOut += '<p>' + p + '</p>'; });
+        data.sections.forEach(function (s) {
+          htmlOut += '<hr style="margin:2rem 0;border:none;border-top:1px solid #d6d3d1;"/>';
+          htmlOut += '<h2 style="font-size:1.55rem;">' + s.num + '. ' + s.title + '</h2>';
+          s.paragraphs.forEach(function (segs) {
+            htmlOut += '<p>' + segs.map(function (seg) {
+              return seg.type === 'link' ? '<a href="' + seg.url + '" target="_blank" rel="noopener noreferrer">' + seg.label + '</a>' : seg.value;
+            }).join('') + '</p>';
+          });
+          if (s.commonsCards) {
+            s.commonsCards.forEach(function (c) { htmlOut += '<p><strong>' + c.title + ':</strong> ' + c.body + '</p>'; });
+          }
+          if (s.reforms) {
+            htmlOut += '<ol>' + s.reforms.map(function (r) { return '<li><strong>' + r.title + ':</strong> ' + r.body + '</li>'; }).join('') + '</ol>';
+          }
+        });
+        htmlOut += '</article>';
+        root.innerHTML = htmlOut;
+      } catch (e) {}
+    }, 6000);
+  </script>
+</body>
+</html>
